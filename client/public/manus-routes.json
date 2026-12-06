@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"AgriSkillHub Dashboard"},{"path":"/verify","title":"Verify certificate"},{"path":"/auth","title":"AgriSkillHub authentication"},{"path":"/auth/reset","title":"Reset password"}]}
