@@ -27,13 +27,31 @@ function bearerToken(req: CreateExpressContextOptions["req"]) {
 
 export async function createContext(opts: CreateExpressContextOptions): Promise<TrpcContext> {
   const token = bearerToken(opts.req);
+  console.log("[AUTH DEBUG] Bearer token received:", !!token);
+  console.log("[AUTH DEBUG] Bearer token received:", !!token);
   if (token) {
     const supabaseUser = await getSupabaseUserFromToken(token);
     if (supabaseUser) {
+      console.log("[AUTH DEBUG] Supabase user found:", supabaseUser.id);
       let profile: AppProfile | null = null;
       try {
-        const { data } = await getSupabaseAdmin().from("profiles").select("id,full_name,email,role,organization_name").eq("id", supabaseUser.id).maybeSingle();
-        profile = (data as AppProfile | null) ?? null;
+        
+const { data, error } = await getSupabaseAdmin()
+  .from("profiles")
+  .select("id,full_name,email,role,organization_name")
+  .eq("id", supabaseUser.id)
+  .maybeSingle();
+
+if (error) {
+  console.error("[AUTH DEBUG] Profile query error:", error.message);
+}
+
+console.log("[AUTH DEBUG] Profile query returned data:", !!data);
+
+profile = (data as AppProfile | null) ?? null;
+
+        console.log("[AUTH DEBUG] Profile loaded:", !!profile);
+console.log("[AUTH DEBUG] Profile role:", profile?.role);
       } catch (error) {
         console.warn("[Supabase] Profile lookup unavailable:", error instanceof Error ? error.message : error);
       }

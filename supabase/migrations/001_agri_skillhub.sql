@@ -147,7 +147,7 @@ create table if not exists public.file_uploads (
 );
 
 create index if not exists courses_published_idx on public.courses(published, created_at desc);
-create index if not exists enrollments_student_idx on public.enrollments(student_id, created_at desc);
+create index if not exists enrollments_student_idx on public.enrollments(student_id, enrolled_at desc);
 create index if not exists submissions_student_idx on public.submissions(student_id, submitted_at desc);
 create index if not exists internships_open_idx on public.internships(is_open, created_at desc);
 create index if not exists notifications_user_idx on public.notifications(user_id, created_at desc);
