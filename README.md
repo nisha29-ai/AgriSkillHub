@@ -13,6 +13,14 @@
 
 The platform provides role-based dashboards, agriculture learning resources, course enrollment, and AI-assisted crop image analysis. It aims to create a collaborative ecosystem where learners and agricultural professionals can access knowledge, develop practical skills, and explore opportunities.
 
+## 🌐 Live Demo
+
+🚀 **AgriSkillHub is deployed and available online!**
+
+🔗 **Live Website:** https://agriskillhub.onrender.com
+
+💻 **Source Code:** https://github.com/nisha29-ai/AgriSkillHub
+
 ## ✨ Key Features
 
 ### 👥 Role-Based Access
